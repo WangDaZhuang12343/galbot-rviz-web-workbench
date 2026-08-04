@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172126">
+  <title>Galbot 关节工作台</title>
+  <link rel="stylesheet" href="/styles.css?v=20260804-4">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+      "three/examples/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/",
+      "urdf-loader": "https://cdn.jsdelivr.net/npm/urdf-loader@0.12.7/src/URDFLoader.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="app" id="app">
+    <section class="scene-shell" aria-label="机器人三维视图">
+      <div id="scene" class="scene"></div>
+
+      <header class="topbar">
+        <div class="product-mark" aria-label="Galbot 关节工作台">
+          <span class="product-glyph" aria-hidden="true">G</span>
+          <div>
+            <strong>Galbot</strong>
+            <span>关节工作台</span>
+          </div>
+        </div>
+        <div class="connection-status" aria-live="polite">
+          <span class="status-item is-pending" id="service-status">
+            <span class="status-dot"></span>
+            <span>仿真服务连接中</span>
+          </span>
+          <span class="status-item is-offline" id="hardware-status">
+            <span class="status-dot"></span>
+            <span>实机未连接</span>
+          </span>
+        </div>
+      </header>
+
+      <nav class="scene-toolbar" aria-label="三维视图工具">
+        <div class="mode-switch" role="group" aria-label="操作模式">
+          <button class="mode-button is-active" type="button" data-mode="orbit" aria-pressed="true" aria-label="轨道模式" title="轨道模式">
+            <i data-lucide="rotate-3d" aria-hidden="true"></i>
+            <span>轨道</span>
+          </button>
+          <button class="mode-button" type="button" data-mode="joint" aria-pressed="false" aria-label="关节模式" title="关节模式">
+            <i data-lucide="move-horizontal" aria-hidden="true"></i>
+            <span>关节</span>
+          </button>
+        </div>
+        <div class="quality-switch" role="group" aria-label="模型质量">
+          <button class="quality-button" type="button" data-quality="lite" aria-pressed="false" title="轻量碰撞网格">
+            <span>轻量</span>
+          </button>
+          <button class="quality-button is-active" type="button" data-quality="standard" aria-pressed="true" title="标准轻量化模型">
+            <span>标准</span>
+          </button>
+          <button class="quality-button" type="button" data-quality="detail" aria-pressed="false" title="精细视觉网格">
+            <span>精细</span>
+          </button>
+        </div>
+        <button class="icon-button" id="fit-view" type="button" title="适配视图" aria-label="适配视图">
+          <i data-lucide="scan" aria-hidden="true"></i>
+        </button>
+      </nav>
+
+      <div class="load-state" id="load-state" role="status" aria-live="polite">
+        <span class="load-spinner" aria-hidden="true"></span>
+        <strong id="load-title">正在加载机器人模型</strong>
+        <span id="load-detail">准备 URDF 与网格资源</span>
+        <button class="secondary-button is-hidden" id="retry-model" type="button">
+          <i data-lucide="refresh-cw" aria-hidden="true"></i>
+          <span>重试加载</span>
+        </button>
+      </div>
+
+      <div class="scene-readout" aria-live="polite">
+        <span id="selected-readout">未选择关节</span>
+        <span class="readout-divider" aria-hidden="true"></span>
+        <span>版本 <b id="revision-value">0</b></span>
+        <span class="readout-divider" aria-hidden="true"></span>
+        <time id="state-time">--:--:--</time>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <aside class="control-panel" id="control-panel" aria-label="关节控制面板">
+      <div class="panel-handle" aria-hidden="true"></div>
+      <div class="panel-header">
+        <div>
+          <h1>仿真目标</h1>
+          <p><span id="joint-count">0</span> 个可控关节</p>
+        </div>
+        <button class="icon-button panel-close" id="panel-close" type="button" title="收起控制面板" aria-label="收起控制面板">
+          <i data-lucide="chevron-down" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <label class="search-control" for="joint-search">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <input id="joint-search" type="search" autocomplete="off" placeholder="搜索关节" aria-label="搜索关节">
+        <button class="clear-search" id="clear-search" type="button" title="清除搜索" aria-label="清除搜索">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </label>
+
+      <div class="api-warning is-hidden" id="api-warning" role="alert">
+        <i data-lucide="wifi-off" aria-hidden="true"></i>
+        <span id="api-warning-text">关节服务不可用</span>
+        <div class="api-warning-actions">
+          <button type="button" id="retry-api">重试</button>
+          <button class="is-hidden" type="button" id="discard-pending">放弃</button>
+        </div>
+      </div>
+
+      <div class="joint-list" id="joint-list" aria-live="polite"></div>
+      <div class="empty-state is-hidden" id="empty-state">没有匹配的关节</div>
+
+      <footer class="panel-actions">
+        <button class="secondary-button" id="zero-all" type="button" title="仅恢复仿真模型零位，不代表实机安全位" disabled>
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>恢复模型零位</span>
+        </button>
+        <a class="primary-button is-disabled" id="export-csv" href="/api/export.csv" download aria-disabled="true">
+          <i data-lucide="download" aria-hidden="true"></i>
+          <span>导出 CSV</span>
+        </a>
+      </footer>
+    </aside>
+
+    <button class="panel-open is-hidden" id="panel-open" type="button" aria-label="展开关节控制面板">
+      <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+      <span>关节控制</span>
+    </button>
+  </main>
+
+  <script type="module" src="/app.js?v=20260804-8"></script>
+</body>
+</html>

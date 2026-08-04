@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "model": "galbot_one_golf_web_standard",
+  "joint_contract": "../../galbot_one_golf.urdf",
+  "official_source": {
+    "repository": "https://github.com/GalaxyGeneralRobotics/galbot_one_golf_description.git",
+    "revision": "0e68213b93a7e8f8ce77707417345f1ae2bc80e0",
+    "license": "Apache-2.0"
+  },
+  "total_bytes": 7365968,
+  "meshes": [
+    {
+      "link": "omni_chassis_base_link",
+      "origin": "official",
+      "source": "meshes/visual/chassis/chassis.glb",
+      "file": "meshes/omni_chassis_base_link.glb",
+      "bytes": 1304228,
+      "sha256": "eb3718351f047124ebb4a0626d2302d5ca700391f3b0dec173c0674f63431ddb"
+    },
+    {
+      "link": "leg_link1",
+      "origin": "official",
+      "source": "meshes/visual/leg/leg1.glb",
+      "file": "meshes/leg_link1.glb",
+      "bytes": 92180,
+      "sha256": "f5f2e9d43878966c94f7ed4e932d57019eb29e0e2cf112f816b5964538d64ec0"
+    },
+    {
+      "link": "leg_link2",
+      "origin": "official",
+      "source": "meshes/visual/leg/leg2.glb",
+      "file": "meshes/leg_link2.glb",
+      "bytes": 255500,
+      "sha256": "d16ddc2f0b1a6662ef1b8627836ee7331c638d743e9b064834c712cd697b7dac"
+    },
+    {
+      "link": "leg_link3",
+      "origin": "official",
+      "source": "meshes/visual/leg/leg3.glb",
+      "file": "meshes/leg_link3.glb",
+      "bytes": 69264,
+      "sha256": "cccd57820fc8355c6966ef460a18fda29ec3ed78eaf02e19b86118aa463af612"
+    },
+    {
+      "link": "leg_link4",
+      "origin": "official",
+      "source": "meshes/visual/leg/leg4.glb",
+      "file": "meshes/leg_link4.glb",
+      "bytes": 25192,
+      "sha256": "e939c3c3b272f04fe8b5103ff2b4eafaca412667936beea266ce883cd8176786"
+    },
+    {
+      "link": "leg_link5",
+      "origin": "local_conversion",
+      "source": "meshes/visual/leg/leg_link5/obj/leg_link5.obj",
+      "file": "meshes/leg_link5.glb",
+      "bytes": 155868,
+      "sha256": "217e9a688aa46b1483c53ec7e366c8d3a42027dce3d07de71ef8a848ee3084e0"
+    },
+    {
+      "link": "torso_base_link",
+      "origin": "official",
+      "source": "meshes/visual/torso/torso.glb",
+      "file": "meshes/torso_base_link.glb",
+      "bytes": 2088112,
+      "sha256": "e01f3e9d63e98ca3cb68e01b3c70447b1f6fb546f7d4fadbfe511ff1ceb2b452"
+    },
+    {
+      "link": "head_link1",
+      "origin": "local_conversion",
+      "source": "meshes/visual/head/head_link1/obj/head_link1.obj",
+      "file": "meshes/head_link1.glb",
+      "bytes": 4420,
+      "sha256": "867539cc21e02c6d2519950058a359c6d9b9b357921a12def137de55d1820746"
+    },
+    {
+      "link": "head_link2",
+      "origin": "official",
+      "source": "meshes/visual/head/head_link2.glb",
+      "file": "meshes/head_link2.glb",
+      "bytes": 311868,
+      "sha256": "55134598690a92ba500bec92e79412710a8c8de4ff748e0460e89d7a2a23116c"
+    },
+    {
+      "link": "right_arm_link1",
+      "origin": "official",
+      "source": "meshes/visual/right_arm/link1_right.glb",
+      "file": "meshes/right_arm_link1.glb",
+      "bytes": 129496,
+      "sha256": "f4908722471eea732f5db757387bec900353f1cdf94f063ca12c7950beb9ff61"
+    },
+    {
+      "link": "right_arm_link2",
+      "origin": "official",
+      "source": "meshes/visual/right_arm/link2_right.glb",
+      "file": "meshes/right_arm_link2.glb",
+      "bytes": 26480,
+      "sha256": "c687081206e9d5fa9bd3b6394b1f6d69a2a418d552f660f430a690aee1fd1aea"
+    },
+    {
+      "link": "right_arm_link3",
+      "origin": "official",
+      "source": "meshes/visual/right_arm/link3_right.glb",
+      "file": "meshes/right_arm_link3.glb",
+      "bytes": 145104,
+      "sha256": "6db98af5b33180393d4264f78867ac9d4b8b82a20563ef77cf869dc3ac8f6ed4"
+    },
+    {
+      "link": "right_arm_link4",
+      "origin": "official",
+      "source": "meshes/visual/right_arm/link4_right.glb",
+      "file": "meshes/right_arm_link4.glb",
+      "bytes": 143012,
+      "sha256": "262715d44cb6d1c5407d57e7d652052daa5647427d51b01ca53f8393f924b776"
+    },
+    {
+      "link": "right_arm_link5",
+      "origin": "official",
+      "source": "meshes/visual/right_arm/link5_right.glb",
+      "file": "meshes/right_arm_link5.glb",
+      "bytes": 446596,
+      "sha256": "3998786e23a13cf990c76748ed6d06687087fa81e57bfbf1dcd2ea0c54fb4982"
+    },
+    {
+      "link": "right_arm_link6",
+      "origin": "official",
+      "source": "meshes/visual/right_arm/link6_right.glb",
+      "file": "meshes/right_arm_link6.glb",
+      "bytes": 53668,
+      "sha256": "153c11b2076fd403af668490f295533c03c8263ceb9d01a06b0c75e114a13b79"
+    },
+    {
+      "link": "right_arm_link7",
+      "origin": "official",
+      "source": "meshes/visual/right_arm/link7_right.glb",
+      "file": "meshes/right_arm_link7.glb",
+      "bytes": 418204,
+      "sha256": "7a304d7d37ae110fd459793c3cd6f6d1eaf80f5c6f5325b5f2fccd591f9d8fad"
+    },
+    {
+      "link": "left_arm_link1",
+      "origin": "official",
+      "source": "meshes/visual/left_arm/link1_left.glb",
+      "file": "meshes/left_arm_link1.glb",
+      "bytes": 129944,
+      "sha256": "480a03dee1f180ce749806093cf21b2ccb7e4437afa2dfd41780d9e1c530acb8"
+    },
+    {
+      "link": "left_arm_link2",
+      "origin": "official",
+      "source": "meshes/visual/left_arm/link2_left.glb",
+      "file": "meshes/left_arm_link2.glb",
+      "bytes": 357380,
+      "sha256": "6a1b4f0142163328298e156ba4d8616fb1530f4a743268a0dad0c523c3f90d68"
+    },
+    {
+      "link": "left_arm_link3",
+      "origin": "official",
+      "source": "meshes/visual/left_arm/link3_left.glb",
+      "file": "meshes/left_arm_link3.glb",
+      "bytes": 145552,
+      "sha256": "be7e92d5b1b01f8e18ed8dbd854b8b0b02cea583256846171996cac81d118a43"
+    },
+    {
+      "link": "left_arm_link4",
+      "origin": "official",
+      "source": "meshes/visual/left_arm/link4_left.glb",
+      "file": "meshes/left_arm_link4.glb",
+      "bytes": 143824,
+      "sha256": "d09f69c4d34f7f9a32b2d990660eabe4f2b2bed4f448f21efb9ea7684816a26f"
+    },
+    {
+      "link": "left_arm_link5",
+      "origin": "official",
+      "source": "meshes/visual/left_arm/link5_left.glb",
+      "file": "meshes/left_arm_link5.glb",
+      "bytes": 446596,
+      "sha256": "3998786e23a13cf990c76748ed6d06687087fa81e57bfbf1dcd2ea0c54fb4982"
+    },
+    {
+      "link": "left_arm_link6",
+      "origin": "official",
+      "source": "meshes/visual/left_arm/link6_left.glb",
+      "file": "meshes/left_arm_link6.glb",
+      "bytes": 54116,
+      "sha256": "682ed105a3d8dd62d25562f5798a75cbb53804d818b593a14585cb81b344c871"
+    },
+    {
+      "link": "left_arm_link7",
+      "origin": "official",
+      "source": "meshes/visual/left_arm/link7_left.glb",
+      "file": "meshes/left_arm_link7.glb",
+      "bytes": 419364,
+      "sha256": "da8e3df204e1f609d59ee37564302242ce9ea8bcf7b7cc1284d8d6249a48c687"
+    }
+  ]
+}
